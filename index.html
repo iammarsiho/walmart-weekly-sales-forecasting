@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ragil Marsiho, Engineering Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="w"><b><a href="#top">Ragil Marsiho</a></b><div><a href="#proyek">Proyek</a><a href="#model">Model</a><a href="#keputusan">Keputusan</a></div></nav>
+<header id="top">
+<svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><g fill="#8a8d86"><path opacity=".18" d="M60 0h130l130 250-130 250H60l130-250z"/><path opacity=".28" d="M150 0h130l120 250-120 250H150l130-250z"/><path opacity=".4" d="M270 0h130v500H270l110-250z"/></g></svg>
+<div class="w">
+<svg style="position:static;width:110px;height:60px;display:block;margin-bottom:24px" viewBox="0 0 110 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 56 37 6l30 50zM50 28l20-20 37 48H67"/></svg>
+<h1>Ragil<br>Marsiho</h1>
+<p style="font-size:20px">Mahasiswa Engineering Management. Saya mengubah data operasional menjadi keputusan yang bisa dipertanggungjawabkan.</p>
+</div>
+</header>
+<main class="w">
+<section id="proyek">
+<h2>Prediksi penjualan mingguan Walmart</h2>
+<p>Proyek akhir Sains Data dan Pembelajaran Mesin. Pertanyaannya: seberapa akurat penjualan minggu depan tiap toko dapat diprediksi untuk membantu keputusan stok dan kapasitas?</p>
+<div class="nums">
+<div><strong>6.435</strong>baris data, 45 toko</div>
+<div><strong>41.837</strong>MAE GRU (USD), rata-rata 3 seed</div>
+<div><strong>39.590</strong>MAE GRU seed 42</div>
+<div><strong>51.924</strong>MAE tebakan “minggu lalu”</div>
+</div>
+<ol>
+<li><h3>Data</h3>Dataset publik Kaggle, 2010–2012</li>
+<li><h3>Persiapan</h3>Fitur lag, split kronologis 70/15/15</li>
+<li><h3>Model</h3>Ridge, MLP, LSTM, GRU</li>
+<li><h3>Keputusan</h3>Stok, pasokan, tenaga kerja</li>
+</ol>
+</section>
+<section id="model">
+<h2>Sebelas eksperimen</h2>
+<p>MAE pada data uji, seed 42. Semakin pendek semakin baik. E1 jauh lebih besar, sehingga batangnya dipotong.</p>
+<p><button data-f="all" aria-pressed="true">Semua</button> <button data-f="R" aria-pressed="false">Ridge</button> <button data-f="M" aria-pressed="false">MLP</button> <button data-f="S" aria-pressed="false">Sekuensial</button></p>
+<div id="chart"></div>
+<div class="dark" style="margin-top:28px"><h3>Mengapa GRU</h3><p>Rata-rata MAE validation tiga seed paling rendah dan paling stabil: 53.867 ± 1.273, dibanding LSTM 58.562 ± 6.467. Data uji tidak dipakai untuk memilih.</p></div>
+</section>
+<section id="keputusan">
+<h2>Dari prediksi ke tindakan</h2>
+<div class="cols">
+<div><h3>Target persediaan</h3><p>Prediksi ditambah buffer 5%. Pada data uji, 15,8% minggu-toko masih melampaui target.</p></div>
+<div><h3>Prioritas pasokan</h3><p>245 minggu-toko berprioritas tinggi diperiksa lebih dulu, berdasarkan persentil 75 data latih.</p></div>
+<div><h3>Kapasitas tenaga kerja</h3><p>Manajer meninjau jadwal toko berprioritas tinggi. Keputusan akhir tetap pada manusia.</p></div>
+</div>
+</section>
+<section>
+<h2>Batas yang perlu diketahui</h2>
+<p>Data uji tidak mencakup Thanksgiving atau Natal. Dataset tidak memuat stok, sehingga risiko kehabisan barang belum terukur. Cuaca dan indikator ekonomi minggu target dianggap sudah diketahui.</p>
+<p class="m">Pengerjaan proyek dan situs ini dibantu AI (Claude).</p>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
